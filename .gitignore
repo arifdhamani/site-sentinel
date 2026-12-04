@@ -1,0 +1,6 @@
+node_modules/
+sentinel-report/
+demo-report/
+*.log
+.DS_Store
+.env

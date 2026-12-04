@@ -1,0 +1,42 @@
+{
+  "name": "site-sentinel",
+  "version": "0.4.1",
+  "description": "Crawl a site or sitemap and report broken links, SEO gaps, heavy images and accessibility issues in one HTML report.",
+  "type": "module",
+  "bin": {
+    "site-sentinel": "bin/site-sentinel.js"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "eslint .",
+    "demo": "node scripts/demo.js"
+  },
+  "keywords": [
+    "seo",
+    "accessibility",
+    "axe",
+    "broken-links",
+    "playwright",
+    "qa",
+    "crawler",
+    "webp"
+  ],
+  "author": "Arif Dhamani",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "commander": "^15.1.0",
+    "fast-xml-parser": "^5.12.1",
+    "p-limit": "^7.3.3",
+    "playwright": "^1.65.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
+  }
+}
