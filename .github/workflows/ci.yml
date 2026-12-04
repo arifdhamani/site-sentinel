@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm test
+
+      # dogfood: scan the fixture site and keep the report as a build artifact
+      - name: Demo scan
+        run: |
+          node test/fixtures/serve.js &
+          sleep 1
+          node bin/site-sentinel.js http://localhost:4173/ --out sentinel-report || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-report
+          path: sentinel-report/
